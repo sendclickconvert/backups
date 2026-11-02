@@ -23,7 +23,7 @@ const graphSchema = {
   '@graph': [
     {
       '@type': 'Service',
-      name: 'Commercial Printing Services',
+      name: 'Direct Mail Printing Services',
       provider: { '@id': 'https://crst.net/#organization' },
       areaServed: [
         { '@type': 'County', name: 'Ulster County, New York' },
@@ -51,7 +51,7 @@ const graphSchema = {
     {
       '@type': 'WebPage',
       '@id': 'https://crst.net/services/printing',
-      name: 'Commercial Printing Services for Direct Mail Campaigns',
+      name: 'Direct Mail Printing Services',
       url: 'https://crst.net/services/printing',
       speakable: {
         '@type': 'SpeakableSpecification',
@@ -63,15 +63,15 @@ const graphSchema = {
 ---
 
 <BaseLayout
-  title="Commercial Printing Services for Direct Mail Campaigns"
-  description="Commercial printing services for postcards, brochures, self-mailers, letters, newsletters, and direct mail campaigns. In-house printing and mailing in Saugerties, NY."
+  title="Direct Mail Printing: Postcards, Letters & Brochures"
+  description="Direct mail printing for postcards, self-mailers, letters, brochures and newsletters. In-house print and mail in Saugerties, NY. Free estimates."
   schema={null}
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(graphSchema)} />
   </Fragment>
   <PageHero
-    title="Commercial Printing Services for Direct Mail Campaigns"
+    title="Direct Mail Printing Services"
     subtitle="In-house printing built for mail. Postcards, self-mailers, letters, brochures, and newsletters produced at our Saugerties facility and moved directly into mail prep."
     breadcrumbs={[
       { label: 'Services', href: '/services' },
