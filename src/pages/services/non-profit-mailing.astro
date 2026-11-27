@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import CTASection from '../../components/CTASection.astro';
+import ShopLinks from '../../components/shop/ShopLinks.astro';
 import CaseStudyCallout from '../../components/CaseStudyCallout.astro';
 import AuthorByline from '../../components/AuthorByline.astro';
 import { BUSINESS, COUNTIES } from '../../data/site';
@@ -269,6 +270,19 @@ const graphSchema = {
       </div>
     </div>
   </section>
+
+  <ShopLinks
+    heading="Order fundraising print and mailing online"
+    intro="Appeal packages, raffle tickets and mailers for nonprofits, churches and schools. See live prices on each product page."
+    items={[
+      {"handle": "appeal-mailing-package", "label": "Appeal letter mailing package", "note": "Letter, response piece and envelopes"},
+      {"handle": "raffle-ticket", "label": "Raffle tickets", "note": "Numbered, perforated, single or booklet"},
+      {"handle": "envelope", "label": "Remit and reply envelopes", "note": "#9 reply and #6 3/4 remit sizes"},
+      {"handle": "simple-mail-package", "label": "Print and mail letters and postcards", "note": "We print, seal and mail"},
+      {"handle": "palm-card", "label": "Palm cards", "note": "Outreach handouts"},
+      {"handle": "scratchoff-postcard", "label": "Scratch-off postcards", "note": "Fundraising mailers with a surprise"}
+    ]}
+  />
 
   <CTASection
     headline="Ready to Save on Your Non-Profit Mailings?"

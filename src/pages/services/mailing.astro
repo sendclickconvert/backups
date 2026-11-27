@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import CTASection from '../../components/CTASection.astro';
+import ShopLinks from '../../components/shop/ShopLinks.astro';
 import CaseStudyCallout from '../../components/CaseStudyCallout.astro';
 import AuthorByline from '../../components/AuthorByline.astro';
 import { BUSINESS, COUNTIES } from '../../data/site';
@@ -296,6 +297,20 @@ const graphSchema = {
       </div>
     </div>
   </section>
+
+  <ShopLinks
+    heading="Order mailing packages and supplies online"
+    intro="Send letters, certified letters and fundraising appeals, or restock ink for your own mailing equipment."
+    items={[
+      {"handle": "simple-mail-package", "label": "Print and mail letters and postcards", "note": "We print, seal and mail"},
+      {"handle": "certified-mailing-package", "label": "Certified letter service", "note": "Proof of delivery"},
+      {"handle": "appeal-mailing-package", "label": "Appeal letter mailing package", "note": "Letter, response piece and envelopes"},
+      {"handle": "envelope", "label": "Custom printed envelopes", "note": "Five standard sizes"},
+      {"handle": "ink_simplehd", "label": "SimpleHD ink cartridges", "note": "For uncoated stock"},
+      {"handle": "ink_quickdryhd", "label": "QuickDryHD ink cartridges", "note": "For glossy substrates"},
+      {"handle": "ink_advancedhq", "label": "AdvancedAQ ink cartridges", "note": "For aqueous-coated stock"}
+    ]}
+  />
 
   <CTASection />
 </BaseLayout>

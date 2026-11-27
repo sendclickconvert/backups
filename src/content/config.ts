@@ -44,6 +44,12 @@ const productContentSchema = z.object({
   howToOrder: z.array(z.string()),
   faqs: z.array(z.object({ q: z.string(), a: z.string() })),
   relatedProducts: z.array(z.string()),
+  // Search-facing copy. Optional: the product page falls back to a generated title,
+  // description and H1 when these are absent. seoTitle is the text BEFORE the site
+  // suffix (" | CRST" is added by the layout), so keep it to about 52 characters.
+  seoTitle: z.string().optional(),
+  metaDescription: z.string().optional(),
+  h1: z.string().optional(),
   // Manual override: a content author can force a product to draft status
   // regardless of placeholder detection (see src/lib/product-content.ts).
   // Auto-detection from TODO_SPEC placeholders is the primary mechanism;

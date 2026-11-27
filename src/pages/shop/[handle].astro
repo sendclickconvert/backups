@@ -10,6 +10,8 @@ import { PRODUCT_META } from '../../data/products';
 import { buildProductGraph } from '../../lib/product-schema';
 import { BUSINESS } from '../../data/site';
 import { isDraftProduct, isPlaceholder, hasRealFaqs } from '../../lib/product-content';
+import { cachedRead } from '../../lib/product-cache';
+import { buildPriceTable, formatMoney } from '../../lib/price-table';
 
 const { handle } = Astro.params as { handle: string };
 Astro.response.headers.set('Cache-Control', 'no-store');
@@ -45,44 +47,49 @@ if (!token) {
   fetchError = 'Store not configured. Set SHOPIFY_STOREFRONT_TOKEN.';
 } else {
   try {
-    const data = await storefrontFetch<{ productByHandle: any }>(
-      PRODUCT_BY_HANDLE_QUERY,
-      { handle }
-    );
-    const raw = data.productByHandle;
-    if (!raw) {
+    const loaded = await cachedRead<ProductData | null>(`product:${handle}`, 10 * 60 * 1000, async () => {
+      const data = await storefrontFetch<{ productByHandle: any }>(
+        PRODUCT_BY_HANDLE_QUERY,
+        { handle }
+      );
+      const raw = data.productByHandle;
+      if (!raw) return null;
+
+      const allVariants: any[] = raw.variants.edges.map((e: any) => e.node);
+      let pageInfo = raw.variants.pageInfo;
+
+      while (pageInfo.hasNextPage) {
+        const cursor = pageInfo.endCursor;
+        if (!cursor) throw new Error('Missing Shopify variant cursor.');
+        const nextData = await storefrontFetch<{ productByHandle: any }>(
+          PRODUCT_VARIANTS_PAGE_QUERY,
+          { handle, after: cursor }
+        );
+        const nextVariants = nextData.productByHandle?.variants;
+        if (!nextVariants || (nextVariants.pageInfo.hasNextPage && nextVariants.pageInfo.endCursor === cursor)) {
+          throw new Error('Invalid Shopify variant pagination.');
+        }
+        allVariants.push(...nextVariants.edges.map((e: any) => e.node));
+        pageInfo = nextVariants.pageInfo;
+      }
+
+      return {
+        title: raw.title,
+        handle: raw.handle,
+        descriptionHtml: raw.descriptionHtml ?? '',
+        images: raw.images.edges.map((e: any) => e.node),
+        options: raw.options,
+        variants: allVariants,
+      } as ProductData;
+    });
+
+    if (!loaded) {
       return new Response('Product not found.', {
         status: 404,
         headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' },
       });
     }
-
-    const allVariants: any[] = raw.variants.edges.map((e: any) => e.node);
-    let pageInfo = raw.variants.pageInfo;
-
-    while (pageInfo.hasNextPage) {
-      const cursor = pageInfo.endCursor;
-      if (!cursor) throw new Error('Missing Shopify variant cursor.');
-      const nextData = await storefrontFetch<{ productByHandle: any }>(
-        PRODUCT_VARIANTS_PAGE_QUERY,
-        { handle, after: cursor }
-      );
-      const nextVariants = nextData.productByHandle?.variants;
-      if (!nextVariants || (nextVariants.pageInfo.hasNextPage && nextVariants.pageInfo.endCursor === cursor)) {
-        throw new Error('Invalid Shopify variant pagination.');
-      }
-      allVariants.push(...nextVariants.edges.map((e: any) => e.node));
-      pageInfo = nextVariants.pageInfo;
-    }
-
-    productData = {
-      title: raw.title,
-      handle: raw.handle,
-      descriptionHtml: raw.descriptionHtml ?? '',
-      images: raw.images.edges.map((e: any) => e.node),
-      options: raw.options,
-      variants: allVariants,
-    };
+    productData = loaded;
   } catch (err) {
     Astro.response.status = 503;
     Astro.response.headers.set('Retry-After', '60');
@@ -95,6 +102,9 @@ if (!token) {
 const contentEntries = await getCollection('products');
 const contentEntry: CollectionEntry<'products'> | undefined = contentEntries.find((e) => e.slug === handle);
 const content = contentEntry?.data ?? null;
+const rendered = contentEntry ? await contentEntry.render() : null;
+const hasBody = !!contentEntry && contentEntry.body.trim().length > 0;
+const BodyContent = rendered?.Content;
 const meta = PRODUCT_META[handle] ?? null;
 
 const canonicalUrl = `${BUSINESS.url}/shop/${handle}`;
@@ -111,11 +121,19 @@ const schemaGraph = (productData && content && meta)
 // for the exact rule and the documented deviation) renders its configurator,
 // real intro (if any), and CTAs, but hides specs/use-cases/how-to-order/FAQ.
 const draft = content ? isDraftProduct(content) : true;
+
+// Visible price table, built from the same Shopify variants the markup and feed use.
+const priceTable = productData ? buildPriceTable(productData.options, productData.variants) : null;
+const fromLabel = priceTable ? formatMoney(priceTable.from, priceTable.currency) : null;
+const pageTitle = content?.seoTitle ?? (productData ? `${productData.title}: Prices and Options` : 'Product');
+const pageDescription = content?.metaDescription
+  ?? (productData ? `${productData.title} from Cornerstone Services. See prices by size and quantity, then check out online.` : '');
+const pageH1 = content?.h1 ?? productData?.title ?? '';
 ---
 
 <BaseLayout
-  title={productData ? `${productData.title} — Print & Mail | Cornerstone` : 'Product | Cornerstone Services'}
-  description={productData ? `Order ${productData.title} from Cornerstone Services. Choose your options and go straight to checkout. Full-service print and direct mail from Saugerties, NY.` : ''}
+  title={pageTitle}
+  description={pageDescription}
   canonical={canonicalUrl}
   schema={null}
   noIndex={draft || !!fetchError}
@@ -157,7 +175,7 @@ const draft = content ? isDraftProduct(content) : true;
       ) : productData ? (
         <>
           <!-- 2. Hero: configurator + dual CTA -->
-          <ProductSelector product={productData} placeholderSrc={placeholderSrc} client:load />
+          <ProductSelector product={productData} placeholderSrc={placeholderSrc} h1={pageH1} fromLabel={fromLabel} client:load />
 
           <div class="mt-4 flex justify-end">
             <a
@@ -178,6 +196,66 @@ const draft = content ? isDraftProduct(content) : true;
                   <div class="prose prose-navy max-w-none prose-headings:font-display prose-headings:text-crst-primary prose-p:text-navy-600/80">
                     <p class="text-lg leading-relaxed">{content.intro}</p>
                   </div>
+                )}
+
+                <!-- 3b. Visible prices (live from Shopify) -->
+                {!draft && priceTable && (
+                  <section>
+                    <h2 class="text-2xl font-display text-crst-primary mb-2">Prices by size and quantity</h2>
+                    <p class="text-sm text-navy-600/70 mb-4">
+                      Total price for the quantity shown, from {formatMoney(priceTable.from, priceTable.currency)}.
+                      These are live prices from our store{priceTable.designNote ? `, without design services (design is optional: ${priceTable.designNote})` : ''}.
+                    </p>
+                    {priceTable.mode === 'range' ? (
+                      <div class="overflow-x-auto rounded-xl border border-navy-100 bg-white">
+                        <table class="w-full text-sm">
+                          <thead class="bg-navy-50/60">
+                            <tr>
+                              <th scope="col" class="text-left px-4 py-3 font-heading font-semibold text-navy-700">{priceTable.rowHeader}</th>
+                              <th scope="col" class="text-right px-3 py-3 font-heading font-semibold text-navy-700 whitespace-nowrap">Smallest order</th>
+                              <th scope="col" class="text-right px-3 py-3 font-heading font-semibold text-navy-700 whitespace-nowrap">Total price</th>
+                              <th scope="col" class="text-right px-3 py-3 font-heading font-semibold text-navy-700 whitespace-nowrap">Largest order</th>
+                              <th scope="col" class="text-right px-3 py-3 font-heading font-semibold text-navy-700 whitespace-nowrap">Total price</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-navy-100">
+                            {priceTable.rangeRows.map((r) => (
+                              <tr>
+                                <th scope="row" class="text-left px-4 py-3 font-heading font-medium text-navy-700 align-top">{r.label}</th>
+                                <td class="px-3 py-3 text-right text-navy-600/80 whitespace-nowrap">{r.minQty.toLocaleString('en-US')}</td>
+                                <td class="px-3 py-3 text-right text-navy-600/80 whitespace-nowrap">{formatMoney(r.minPrice, priceTable.currency)}</td>
+                                <td class="px-3 py-3 text-right text-navy-600/80 whitespace-nowrap">{r.maxQty.toLocaleString('en-US')}</td>
+                                <td class="px-3 py-3 text-right text-navy-600/80 whitespace-nowrap">{formatMoney(r.maxPrice, priceTable.currency)}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    ) : (
+                      <div class="overflow-x-auto rounded-xl border border-navy-100 bg-white">
+                        <table class="w-full text-sm">
+                          <thead class="bg-navy-50/60">
+                            <tr>
+                              <th scope="col" class="text-left px-4 py-3 font-heading font-semibold text-navy-700">{priceTable.rowHeader}</th>
+                              {priceTable.quantities.map((q) => (
+                                <th scope="col" class="text-right px-3 py-3 font-heading font-semibold text-navy-700 whitespace-nowrap">{q.toLocaleString('en-US')}</th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-navy-100">
+                            {priceTable.rows.map((r) => (
+                              <tr>
+                                <th scope="row" class="text-left px-4 py-3 font-heading font-medium text-navy-700 align-top">{r.label}</th>
+                                {r.prices.map((pr) => (
+                                  <td class="px-3 py-3 text-right text-navy-600/80 whitespace-nowrap">{pr === null ? '—' : formatMoney(pr, priceTable.currency)}</td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                  </section>
                 )}
 
                 <!-- 4. Specifications — hidden entirely while draft; per-row
@@ -205,6 +283,13 @@ const draft = content ? isDraftProduct(content) : true;
                       </table>
                     </div>
                   </section>
+                )}
+
+                <!-- 4b. Buying guide (markdown body of the product content file) -->
+                {!draft && hasBody && BodyContent && (
+                  <div class="prose prose-navy max-w-none prose-headings:font-display prose-headings:text-crst-primary prose-h2:text-2xl prose-p:text-navy-600/80 prose-li:text-navy-600/80">
+                    <BodyContent />
+                  </div>
                 )}
 
                 <!-- 5. Use Cases -->
@@ -261,7 +346,7 @@ const draft = content ? isDraftProduct(content) : true;
                   <!-- 10. Parent service back-link -->
                   {meta && (
                     <div class="bg-crst-primary rounded-xl p-6 text-white">
-                      <h3 class="font-display text-lg mb-2">Part of {meta.parentService.label}</h3>
+                      <h3 class="font-display text-lg mb-2 text-white">Part of {meta.parentService.label}</h3>
                       <p class="text-white/60 text-sm leading-relaxed mb-4">See the full service this product supports, including design and mailing.</p>
                       <a href={meta.parentService.href} class="btn-accent w-full text-center text-sm">View {meta.parentService.label} →</a>
                     </div>
@@ -289,7 +374,7 @@ const draft = content ? isDraftProduct(content) : true;
                       <div class="space-y-2">
                         {relatedProducts.map((p) => (
                           <a href={`/shop/${p.slug}`} class="flex items-center justify-between px-3 py-2 text-sm text-navy-700 hover:text-crst-primary hover:bg-navy-50 rounded-md transition-colors font-heading">
-                            {p.slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())}
+                            {p.data.h1 ?? p.slug.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())}
                             <svg class="w-3.5 h-3.5 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                           </a>
                         ))}

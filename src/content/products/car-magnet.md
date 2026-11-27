@@ -1,33 +1,53 @@
 ---
-intro: "Turn a vehicle into a mobile billboard — no paint, no permanence. These custom car magnets are made from durable, weather-resistant magnetic material that sticks securely to any metal surface and peels off cleanly when it's time for a change. Businesses, sports teams, and campaigns order these to advertise on company or personal vehicles."
+intro: "Custom car magnets turn your vehicle into a mobile billboard with no paint and nothing permanent. Choose from five sizes, starting at 2 magnets."
 specs:
   sizes: "18 x 12, 24 x 12, 24 x 18, 42 x 12, 72 x 24 (inches)"
-  stock: "Weather-resistant magnetic material"
+  stock: "Durable, weather-resistant magnetic material"
   inkFinish: "TODO_SPEC"
-  minQuantity: "2"
+  minQuantity: "2 magnets"
   quantityBreaks: "2, 4, 10, 20, 50"
   turnaround: "5–7 business days from proof approval"
 useCases:
-  - "Business advertising on company or employee vehicles"
-  - "Sports team and organization support magnets"
-  - "Local campaign and event promotion on personal vehicles"
-  - "Temporary vehicle branding that can be swapped between events"
+  - "Promoting a business on work and personal vehicles"
+  - "Supporting a team, school or cause"
+  - "Temporary advertising for events and promotions"
+  - "Vehicles that cannot carry permanent graphics"
+  - "Personal expression for your ride"
 howToOrder:
-  - "Choose your size from the dropdown above"
-  - "Select design services if you need them, then choose your quantity"
-  - "Review your total price — it updates automatically as you select options"
-  - "Click Buy Now to check out securely, or Request a Quote if you'd like to talk it through with us first"
+  - "Choose a size from the first menu."
+  - "Say whether you need design services."
+  - "Pick a quantity from 2 to 50."
+  - "Check out online, or request a quote first."
 faqs:
-  - q: "What sizes are available for car magnets?"
-    a: "Five sizes, from 18 x 12 up to a large 72 x 24 magnet. Pick your size in the configurator above."
-  - q: "Will the magnet damage my vehicle's paint?"
-    a: "The magnetic material is designed to stick securely without paint damage and peel off cleanly. As with any magnet, we recommend removing it periodically to clean underneath."
-  - q: "Can Cornerstone design my car magnet artwork?"
-    a: "Yes, design services are available as an add-on per side during checkout."
-  - q: "What's the minimum order?"
-    a: "2 magnets, with quantity breaks at 4, 10, 20, and 50."
+  - q: "Are car magnets removable?"
+    a: "Yes. They stick to any metal surface and peel off cleanly when you want a change. They are reusable."
+  - q: "What sizes are available?"
+    a: "Five sizes: 18 x 12, 24 x 12, 24 x 18, 42 x 12 and 72 x 24 inches. The price table shows each one."
+  - q: "Are they weather resistant?"
+    a: "Yes. The product description says they are made from durable, weather-resistant magnetic material."
+  - q: "What is the minimum order?"
+    a: "The minimum order is 2 magnets, one for each side of a vehicle. You can order up to 50."
+  - q: "Can you design my magnet?"
+    a: "Yes. Design services are $90 in our store. Choose Yes in the order form, or send finished artwork."
+  - q: "Will a car magnet stick to any vehicle?"
+    a: "Magnets stick to metal surfaces. They will not hold on plastic, fiberglass or aluminum that is not magnetic."
 relatedProducts:
   - "lawn-sign"
   - "banner"
-  - "postcard"
+  - "magnet-postcard"
+seoTitle: "Custom Car Magnets: Sizes and Prices"
+metaDescription: "Custom car magnets in five sizes. Weather-resistant, reusable and removable. Live prices from 2 magnets and online checkout."
+h1: "Custom Car Magnets"
 ---
+
+## Why car magnets
+
+A car magnet is the easiest way to advertise on a vehicle. No paint, no permanent decal, and you can remove it whenever you like.
+
+## Picking a size
+
+Measure a flat metal area on your vehicle before you choose. The five sizes run from 18 x 12 up to a 72 x 24 inch magnet for large surfaces.
+
+## Care
+
+Keep the magnet and the vehicle surface clean and dry. Remove the magnet from time to time so it does not trap dirt under it.

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import CTASection from '../../components/CTASection.astro';
+import ShopLinks from '../../components/shop/ShopLinks.astro';
 import CaseStudyCallout from '../../components/CaseStudyCallout.astro';
 import AuthorByline from '../../components/AuthorByline.astro';
 import { BUSINESS, COUNTIES } from '../../data/site';
@@ -397,6 +398,23 @@ const graphSchema = {
       </div>
     </div>
   </section>
+
+  <ShopLinks
+    heading="Order print products online"
+    intro="Pick a size and quantity, see live prices, and check out. Each product page lists sizes, stock and design options."
+    items={[
+      {"handle": "palm-card", "label": "Custom palm cards", "note": "Seven sizes for canvassing and events"},
+      {"handle": "lawn-sign", "label": "Lawn signs and yard signs", "note": "Nine sizes on weatherproof plastic"},
+      {"handle": "door-hangers", "label": "Custom door hangers", "note": "Seven sizes and stocks"},
+      {"handle": "banner", "label": "Custom banners", "note": "Vinyl, stand and retractable"},
+      {"handle": "car-magnet", "label": "Custom car magnets", "note": "Five sizes, removable and reusable"},
+      {"handle": "envelope", "label": "Custom printed envelopes", "note": "#10, #9, #6 3/4, A7 and 9 x 12"},
+      {"handle": "brochure", "label": "Brochure printing", "note": "Tri-fold, half-fold and french-fold"},
+      {"handle": "presentation-folder", "label": "Presentation folders", "note": "Two pockets and card slits"},
+      {"handle": "greeting-card", "label": "Greeting cards", "note": "Five sizes with matching envelopes"},
+      {"handle": "raffle-ticket", "label": "Raffle tickets", "note": "Numbered, perforated, single or booklet"}
+    ]}
+  />
 
   <CTASection />
 </BaseLayout>

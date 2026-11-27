@@ -1,36 +1,53 @@
 ---
-intro: "Palm cards are the workhorse of grassroots outreach — compact enough to carry in a pocket, bag, or clipboard, and built for face-to-face moments like canvassing, tabling, and quick handshake-and-go conversations. Campaigns, labor organizations, nonprofits, and local businesses order these when they need a fast, low-cost way to hand someone their key message."
+intro: "Palm cards are small handouts for canvassing, tabling and handshake-and-go conversations. Choose from seven sizes and three paper stocks, starting at 250 cards."
 specs:
   sizes: "4 x 6, 4.5 x 6.5, 4 x 8.5, 4 x 9, 4 x 11, 4.25 x 11, 4.5 x 11 (inches)"
-  stock: "100# text stock, 14pt AQ (aqueous coated), or 14pt UV (UV coated) — selectable by size in the configurator above"
-  inkFinish: "14pt AQ and 14pt UV options include a protective coating; 100# is uncoated text stock"
-  minQuantity: "250"
-  quantityBreaks: "250, 500, 750, 1000, 1500, 2000, 2500, 3000, 4000, 5000, 7500, 10000, 15000, 20000, 25000"
+  stock: "100# text, 14pt with aqueous coating (AQ), or 14pt with UV coating, depending on size"
+  inkFinish: "AQ and UV options are coated. 100# is uncoated text stock."
+  minQuantity: "250 cards"
+  quantityBreaks: "250, 500, 750, 1,000, 1,500, 2,000, 2,500, 3,000, 4,000, 5,000, 7,500, 10,000, 15,000, 20,000, 25,000"
   turnaround: "5–7 business days from proof approval"
 useCases:
-  - "Political and issue campaign walk pieces for door-to-door canvassing"
-  - "Event promos and handouts at tabling, fairs, and community events"
-  - "Quick business introductions in place of a full brochure"
+  - "Campaign walk pieces for door-to-door canvassing"
+  - "Handouts at tabling, fairs and community events"
+  - "Business introductions in place of a full brochure"
   - "Labor organization outreach and member communications"
-  - "Nonprofit outreach and quick-reference handouts"
+  - "Nonprofit outreach and quick-reference cards"
 howToOrder:
-  - "Choose your size and stock type from the dropdown above"
-  - "Select whether you need design services, then choose quantity"
-  - "Review your total price — it updates automatically as you select options"
-  - "Click Buy Now to check out securely, or Request a Quote if you'd like to talk it through with us first"
+  - "Choose a size and stock from the first menu."
+  - "Say whether you need design services for one side, two sides or none."
+  - "Pick a quantity. The price updates as you choose."
+  - "Check out online, or request a quote if you want to talk it through first."
 faqs:
-  - q: "What sizes do palm cards come in?"
-    a: "We offer seven sizes, from a compact 4 x 6 up to a 4.5 x 11 palm card, each available in one or more stock types. Pick your size and stock combination in the configurator above."
-  - q: "What's the difference between 100#, 14pt AQ, and 14pt UV stock?"
-    a: "100# is an uncoated text-weight stock. 14pt AQ and 14pt UV are heavier card stock with a protective aqueous or UV coating, which holds up better to repeated handling — a common choice for canvassing pieces."
-  - q: "Can Cornerstone design my palm card for me?"
-    a: "Yes. Design services are available as an add-on option per side during checkout — select it before choosing your quantity."
-  - q: "Do you offer a union-printed version for political or labor clients?"
-    a: "Yes — see our Union Palm Card, printed at a union shop with the Allied Printing Trades Council label for clients who need it."
-  - q: "What's the minimum order quantity?"
-    a: "250 palm cards is the minimum order, with quantity breaks up the scale to 25,000."
+  - q: "What is a palm card?"
+    a: "A palm card is a small printed card, sized to fit in one hand. Campaigns, unions and nonprofits hand them out at doors and events to share one clear message fast."
+  - q: "What size should a palm card be?"
+    a: "The 4 x 9 size is a common choice for campaign walk pieces. Smaller 4 x 6 cards fit a pocket. Our palm card size guide compares each size and when to use it."
+  - q: "What is the minimum order?"
+    a: "The minimum order is 250 cards. Quantities run up to 25,000, and the price table on this page shows the total at each quantity."
+  - q: "Can you design my palm card?"
+    a: "Yes. Design services cost $45 per side. Choose one side or two sides in the order form, or send finished artwork and pick No."
+  - q: "What is the difference between AQ and UV coating?"
+    a: "AQ is a water-based coating. UV is a glossier coating cured with ultraviolet light. 100# text is uncoated. Pick the stock listed with your size."
+  - q: "Can I get union-printed palm cards?"
+    a: "Yes. Our Union Palm Card carries the official union bug and is printed in a union shop. See the union palm card page for sizes and prices."
 relatedProducts:
   - "up-palm-card"
-  - "up-postcard"
-  - "postcard"
+  - "lawn-sign"
+  - "door-hangers"
+seoTitle: "Custom Palm Cards: Sizes, Stock and Prices"
+metaDescription: "Custom palm cards for campaigns, events and outreach. Seven sizes, three stocks, live prices from 250 cards, and online checkout."
+h1: "Custom Palm Cards"
 ---
+
+## Choosing a palm card size
+
+Most campaigns pick a 4 x 9 card because it holds a photo, a short message and a call to action without crowding. A 4 x 6 card is easier to carry in a pocket or a clipboard. The tall 4 x 11 sizes leave room for a longer message.
+
+## Choosing a stock
+
+100# text is a lighter, uncoated sheet. The 14pt cards are thicker. Pick AQ for a protective coat or UV for a glossier finish. Each size in the order form lists the stocks that go with it.
+
+## Before you print
+
+Keep your main message and your name or cause above the fold, add a website or a QR code, and read the proof closely. Our [palm card sizes guide](/guides/palm-card-sizes) covers layouts and trims in more detail.

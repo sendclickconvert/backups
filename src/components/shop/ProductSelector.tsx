@@ -33,6 +33,8 @@ type Product = {
 type ProductSelectorProps = {
   product: Product;
   placeholderSrc?: string | null;
+  h1?: string;
+  fromLabel?: string | null;
 };
 
 function formatPrice(amount: string, currency: string): string {
@@ -81,7 +83,7 @@ function getAvailableValues(
   return result;
 }
 
-export default function ProductSelector({ product, placeholderSrc }: ProductSelectorProps) {
+export default function ProductSelector({ product, placeholderSrc, h1, fromLabel }: ProductSelectorProps) {
   const blank: Record<string, string> = {};
   product.options.forEach(opt => { blank[opt.name] = ''; });
 
@@ -175,8 +177,14 @@ export default function ProductSelector({ product, placeholderSrc }: ProductSele
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-display text-crst-primary leading-tight">
-            {product.title}
+            {h1 ?? product.title}
           </h1>
+          {fromLabel && (
+            <p className="mt-2 text-sm font-heading text-navy-600">
+              From <span className="font-semibold text-crst-primary">{fromLabel}</span>
+              <span className="text-navy-400"> · choose a size and quantity for your exact total</span>
+            </p>
+          )}
           {product.descriptionHtml && (
             <div
               className="mt-3 text-navy-600/80 text-sm leading-relaxed prose prose-sm max-w-none"
@@ -242,7 +250,9 @@ export default function ProductSelector({ product, placeholderSrc }: ProductSele
             <p className="text-sm text-navy-500 font-heading">
               {allSelected
                 ? 'This combination is unavailable.'
-                : 'Select all options to see pricing.'}
+                : fromLabel
+                  ? `From ${fromLabel}. Select all options to see your exact total.`
+                  : 'Select all options to see pricing.'}
             </p>
           )}
         </div>

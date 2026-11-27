@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import CTASection from '../../components/CTASection.astro';
+import ShopLinks from '../../components/shop/ShopLinks.astro';
 import CaseStudyCallout from '../../components/CaseStudyCallout.astro';
 import AuthorByline from '../../components/AuthorByline.astro';
 import { BUSINESS, COUNTIES } from '../../data/site';
@@ -279,6 +280,17 @@ const graphSchema = {
       </div>
     </div>
   </section>
+
+  <ShopLinks
+    heading="Order union-printed products online"
+    intro="Every product below is printed in a union shop. See live prices by size and quantity on each page."
+    items={[
+      {"handle": "up-palm-card", "label": "Union-printed palm cards", "note": "4 x 9 with the union bug"},
+      {"handle": "up-postcard", "label": "Union-printed postcards", "note": "Three sizes with the union bug"},
+      {"handle": "up-letter", "label": "Union-printed letters", "note": "8.5 x 11 on heavyweight paper"},
+      {"handle": "up-envelope", "label": "Union-printed envelopes", "note": "#10 with the union bug"}
+    ]}
+  />
 
   <CTASection
     headline="Need Union-Printed Materials?"

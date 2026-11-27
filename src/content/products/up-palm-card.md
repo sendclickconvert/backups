@@ -1,35 +1,53 @@
 ---
-intro: "The Union Palm Card is our standard palm card produced at a union print shop, carrying the official union bug that shows it came off the press under a collective bargaining agreement. Political campaigns and labor organizations order this version specifically when a labor endorsement, party rule, or contract requires union-printed materials."
+intro: "Union palm cards are 4 x 9 handouts that carry the official union bug and come off the press at a union print shop. They suit campaigns, labor groups and nonprofits."
 specs:
   sizes: "4 x 9 (inches)"
   stock: "TODO_SPEC"
   inkFinish: "TODO_SPEC"
-  minQuantity: "1000"
-  quantityBreaks: "1000, 2500, 5000, 10000"
+  minQuantity: "1,000 cards"
+  quantityBreaks: "1,000, 2,500, 5,000, 10,000"
   turnaround: "5–7 business days from proof approval"
 useCases:
-  - "Political campaign walk pieces requiring a union label"
-  - "Labor organization canvassing and member outreach"
-  - "Campaigns holding or pursuing a labor endorsement"
-  - "Tabling and event handouts for union-affiliated organizations"
+  - "Campaign walk pieces for canvassing"
+  - "Labor organization outreach and organizing drives"
+  - "Event promos and tabling handouts"
+  - "Business introductions for union-friendly companies"
+  - "Nonprofit outreach and quick-reference cards"
 howToOrder:
-  - "Confirm the 4 x 9 union-printed format in the configurator above"
-  - "Select design services if you need them, then choose your quantity"
-  - "Review your total price — it updates automatically as you select options"
-  - "Click Buy Now to check out securely, or Request a Quote if you'd like to talk it through with us first"
+  - "Choose the 4 x 9 union-printed palm card."
+  - "Say whether you need design services."
+  - "Pick a quantity from 1,000 to 10,000."
+  - "Check out online, or request a quote first."
 faqs:
-  - q: "What does the union bug mean on this palm card?"
-    a: "The union bug indicates the piece was printed at a union shop under a collective bargaining agreement, from the press operators to the packing crew. It's commonly required for materials tied to a labor endorsement."
-  - q: "What size is the Union Palm Card available in?"
-    a: "This product is offered in a single 4 x 9 union-printed format."
-  - q: "Can I get design help for my union palm card?"
-    a: "Yes, design services are available as an add-on during checkout."
-  - q: "Is there a non-union version of this palm card?"
-    a: "Yes — see our standard Palm Card, which offers more size and stock options for campaigns that don't require a union label."
-  - q: "What's the minimum order?"
-    a: "1,000 pieces, with breaks at 2,500, 5,000, and 10,000."
+  - q: "What is the union bug on a palm card?"
+    a: "The union bug is a small label that shows a piece was printed in a union shop. Our union palm cards carry the official bug."
+  - q: "Who prints union palm cards?"
+    a: "They are printed in a union shop by workers covered by a collective bargaining agreement, as described on this product page."
+  - q: "What is the minimum order?"
+    a: "The minimum order is 1,000 cards. You can order up to 10,000. The price table above shows the total at each quantity."
+  - q: "Do campaigns need a union bug?"
+    a: "Some unions and groups ask for it. Check your own requirements. Our union bug printing guide explains what the bug is and when it is used."
+  - q: "Can you design the card?"
+    a: "Yes. Design services are $90 per hour in our store, and the order form shows the amount for your choice. Or send finished artwork."
+  - q: "Is there a non-union version?"
+    a: "Yes. Our standard palm card comes in seven sizes and starts at 250 cards."
 relatedProducts:
   - "palm-card"
-  - "up-envelope"
   - "up-postcard"
+  - "up-envelope"
+seoTitle: "Union-Printed Palm Cards with Union Bug"
+metaDescription: "4 x 9 union-printed palm cards with the official union bug, printed in a union shop. Live prices from 1,000 cards and online checkout."
+h1: "Union-Printed Palm Cards"
 ---
+
+## What you get
+
+A 4 x 9 palm card with the official union bug, printed in a union shop. This page lists live prices for 1,000, 2,500, 5,000 and 10,000 cards.
+
+## When the union bug matters
+
+Many unions, labor councils and advocacy groups want union-printed material for their own members and for the campaigns they back. Read our [union bug printing guide](/guides/union-bug-printing) and [what the union bug is](/services/union-printing/what-is-the-union-bug) before you order.
+
+## Union printing for campaigns
+
+Campaign mail and walk pieces are common union print jobs. See [union printing for political campaigns](/services/union-printing/union-printing-for-political-campaigns).

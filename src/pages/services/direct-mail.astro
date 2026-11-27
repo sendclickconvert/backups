@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import CTASection from '../../components/CTASection.astro';
+import ShopLinks from '../../components/shop/ShopLinks.astro';
 import CaseStudyCallout from '../../components/CaseStudyCallout.astro';
 import AuthorByline from '../../components/AuthorByline.astro';
 import { BUSINESS, COUNTIES } from '../../data/site';
@@ -576,6 +577,21 @@ const countyTowns = [
       </div>
     </div>
   </section>
+
+  <ShopLinks
+    heading="Order direct mail printing online"
+    intro="Choose the piece, see live prices by size and quantity, and check out. When you want us to mail it, request a quote."
+    items={[
+      {"handle": "postcard", "label": "Custom postcards", "note": "Five sizes, two stocks"},
+      {"handle": "eddm-card", "label": "EDDM postcards", "note": "Ten sizes for every door on a route"},
+      {"handle": "scratchoff-postcard", "label": "Scratch-off postcards", "note": "Hide a code or an offer"},
+      {"handle": "magnet-postcard", "label": "Magnet postcards", "note": "A keepsake on the fridge"},
+      {"handle": "plastic-postcard", "label": "Plastic postcards", "note": "Tear and moisture resistant"},
+      {"handle": "brochure", "label": "Brochures", "note": "Tri-fold, half-fold and french-fold"},
+      {"handle": "simple-mail-package", "label": "Print and mail letters and postcards", "note": "We print, seal and mail"},
+      {"handle": "certified-mailing-package", "label": "Certified letter service", "note": "Proof of delivery, we print and mail"}
+    ]}
+  />
 
   <CTASection />
 </BaseLayout>

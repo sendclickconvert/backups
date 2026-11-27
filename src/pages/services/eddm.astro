@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import CTASection from '../../components/CTASection.astro';
+import ShopLinks from '../../components/shop/ShopLinks.astro';
 import CaseStudyCallout from '../../components/CaseStudyCallout.astro';
 import AuthorByline from '../../components/AuthorByline.astro';
 import { BUSINESS, COUNTIES } from '../../data/site';
@@ -500,6 +501,16 @@ const graphSchema = {
       </div>
     </div>
   </section>
+
+  <ShopLinks
+    heading="Order EDDM and door-to-door print online"
+    intro="Choose a size, see live prices by quantity, and check out. Request a quote when you want help with routes and mailing."
+    items={[
+      {"handle": "eddm-card", "label": "EDDM postcards", "note": "Ten sizes for every door on a route"},
+      {"handle": "postcard", "label": "Custom postcards", "note": "For targeted mailing lists"},
+      {"handle": "door-hangers", "label": "Door hangers", "note": "Hand delivered to the streets you serve"}
+    ]}
+  />
 
   <CTASection />
 </BaseLayout>
