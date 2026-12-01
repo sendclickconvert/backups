@@ -8,6 +8,8 @@ type Entry = { at: number; value: unknown };
 const store = new Map<string, Entry>();
 
 const STALE_LIMIT_MS = 24 * 60 * 60 * 1000;
+// Hard cap so the cache can never grow without bound; the oldest entry goes first.
+const MAX_ENTRIES = 100;
 
 export async function cachedRead<T>(key: string, ttlMs: number, load: () => Promise<T>): Promise<T> {
   const now = Date.now();
@@ -15,7 +17,13 @@ export async function cachedRead<T>(key: string, ttlMs: number, load: () => Prom
   if (hit && now - hit.at < ttlMs) return hit.value as T;
   try {
     const value = await load();
+    store.delete(key);
     store.set(key, { at: now, value });
+    while (store.size > MAX_ENTRIES) {
+      const oldest = store.keys().next().value;
+      if (oldest === undefined) break;
+      store.delete(oldest);
+    }
     return value;
   } catch (err) {
     if (hit && now - hit.at < STALE_LIMIT_MS) return hit.value as T;
