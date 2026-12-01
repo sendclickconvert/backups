@@ -2,7 +2,7 @@
 title: "What Is the Union Bug? The Printing Union Label Explained"
 description: "The union bug is a small union label that appears on printed materials produced by union labor. Here's what it is, what it signifies, how to use it correctly, and why it matters for campaigns, government work, and union-conscious audiences."
 pubDate: 2026-04-09
-updatedDate: 2026-04-09
+updatedDate: 2026-12-01
 author: "Sean Griffin"
 authorTitle: "Owner, Cornerstone Services"
 authorLocation: "Saugerties, NY"
@@ -114,6 +114,8 @@ When ordering union-bug-certified printing, provide or confirm the following at 
 3. **Confirm placement** of the bug in your design layout — provide a designated area in the imprint block for the bug and any legal attribution text
 4. **Verify coverage** of the specific production method — if the job involves digital printing, confirm the digital work is covered by the union agreement
 5. **Request a proof** showing the bug in position before approving the final print run — verify the bug format, size, and placement are correct
+
+**Ready to order?** You can price and order four union-printed formats online: [union palm cards](/shop/up-palm-card), [union postcards](/shop/up-postcard), [union letters](/shop/up-letter) and [union envelopes](/shop/up-envelope). For anything else, [request a quote](/estimate).
 
 ## Common Misconceptions About the Union Bug
 

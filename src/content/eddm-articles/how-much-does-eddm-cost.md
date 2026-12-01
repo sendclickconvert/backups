@@ -2,7 +2,7 @@
 title: "USPS EDDM Postage Rates 2026: Cost Per Piece"
 description: "EDDM Retail postage is $0.260/piece in 2026. Real cost breakdown — printing, design, and production — from Hudson Valley's EDDM specialists."
 pubDate: 2026-04-09
-updatedDate: 2026-10-13
+updatedDate: 2026-12-01
 author: "Sean Griffin"
 authorTitle: "Owner, Cornerstone Services"
 authorLocation: "Saugerties, NY"
@@ -62,6 +62,8 @@ Printing is where size, quantity, paper stock, and coating choices drive the act
 - 10,000 pieces: $560–$680
 
 These ranges reflect real production costs from our Saugerties facility for Hudson Valley clients. Lower end assumes supplied print-ready files with no bleeds to correct; upper end includes minor file prep and adjustments. Significant file corrections or full redesign are quoted separately as part of our [graphic design services](/services/graphic-design).
+
+**Want to price the printing yourself?** Our [EDDM card page](/shop/eddm-card) shows live prices in all ten EDDM sizes, starting at 1,000 cards, and you can order printing online. Postage is paid to USPS separately, so the quote below covers the whole campaign.
 
 ### 3. Design: $150–$350 (One-Time)
 
@@ -153,4 +155,4 @@ The fastest way to know exactly what your EDDM campaign will cost: tell us your 
 
 **What to have ready when you call:** Your business address (so we can pull nearby carrier routes), the approximate area you want to reach (ZIP codes, town names, or a radius), the piece size you are considering (or tell us you are not sure and we will recommend one), and whether you have a print-ready design or need [graphic design services](/services/graphic-design). With that information, we produce an itemized quote — postage, printing, design if applicable, and total — usually within a few hours.
 
-Call [(845) 255-5722](tel:8452555722) or [request a quote online](/estimate).
+Call [(845) 255-5722](tel:8452555722) or [request a quote online](/estimate). If you only need the cards printed, you can [order EDDM cards online](/shop/eddm-card).
