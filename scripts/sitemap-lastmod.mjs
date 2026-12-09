@@ -47,6 +47,14 @@ export function buildLastmodMap(root) {
     set(`/guides/envelope-sizes/${m[1]}`, m[2]);
   }
 
+  // Case studies with an updated: 'YYYY-MM-DD' field in src/data/case-studies.ts
+  const studies = fs.readFileSync(path.join(root, 'src/data/case-studies.ts'), 'utf8');
+  for (const block of studies.split(/\n  \{\r?\n/)) {
+    const slug = block.match(/^\s*slug:\s*'([a-z0-9-]+)'/m);
+    const updated = block.match(/^\s*updated:\s*'(\d{4}-\d{2}-\d{2})'/m);
+    if (slug && updated) set(`/case-studies/${slug[1]}`, updated[1]);
+  }
+
   const pagesDir = path.join(root, 'src/pages');
   for (const file of walk(pagesDir).filter((f) => f.endsWith('.astro') && !f.includes('['))) {
     const src = fs.readFileSync(file, 'utf8');

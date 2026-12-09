@@ -32,7 +32,7 @@ const relatedServicePages = SERVICES.filter(s =>
 );
 
 const title = `${caseStudy.title} | Case Study`;
-const description = `${caseStudy.client} — ${caseStudy.challenge.slice(0, 150)}... See how Cornerstone Services helped with ${caseStudy.servicesUsed.join(', ')}.`;
+const description = caseStudy.metaDescription ?? `${caseStudy.client} — ${caseStudy.challenge.slice(0, 150)}... See how Cornerstone Services helped with ${caseStudy.servicesUsed.join(', ')}.`;
 
 const schema = {
   '@context': 'https://schema.org',
@@ -46,7 +46,12 @@ const schema = {
   description: description,
   url: `https://crst.net/case-studies/${caseStudy.slug}`,
   about: caseStudy.client,
+  ...(caseStudy.published ? { datePublished: caseStudy.published } : {}),
+  ...(caseStudy.updated ? { dateModified: caseStudy.updated } : {}),
 };
+
+const fmtDate = (d: string) =>
+  new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
 const faqSchema = caseStudy.faqs && caseStudy.faqs.length > 0 ? {
   '@context': 'https://schema.org',
@@ -82,6 +87,13 @@ const faqSchema = caseStudy.faqs && caseStudy.faqs.length > 0 ? {
       <div class="grid lg:grid-cols-3 gap-12">
         <!-- Main Content -->
         <div class="lg:col-span-2">
+          {(caseStudy.published || caseStudy.updated) && (
+            <p class="text-sm text-gray-500 mb-6">
+              {caseStudy.published && <>Originally published <time datetime={caseStudy.published}>{fmtDate(caseStudy.published)}</time></>}
+              {caseStudy.published && caseStudy.updated && ' · '}
+              {caseStudy.updated && <>Updated <time datetime={caseStudy.updated}>{fmtDate(caseStudy.updated)}</time></>}
+            </p>
+          )}
           {caseStudy.leadAnswer && <AnswerBlock answer={caseStudy.leadAnswer} />}
           <!-- Case Study Image -->
           {caseStudy.image && (
@@ -137,6 +149,15 @@ const faqSchema = caseStudy.faqs && caseStudy.faqs.length > 0 ? {
               {caseStudy.results}
             </p>
           </div>
+
+          {caseStudy.updateNote && (
+            <div class="mb-10 bg-amber-50 border-l-4 border-crst-gold rounded-r-xl p-6">
+              <h2 class="text-xl sm:text-2xl font-display text-crst-primary mb-4">
+                What Has Changed Since This Campaign
+              </h2>
+              <p class="text-gray-700 leading-relaxed">{caseStudy.updateNote}</p>
+            </div>
+          )}
 
           {caseStudy.background && (
             <div class="mb-10">
@@ -244,6 +265,19 @@ const faqSchema = caseStudy.faqs && caseStudy.faqs.length > 0 ? {
                   </details>
                 ))}
               </div>
+            </div>
+          )}
+
+          {caseStudy.sources && caseStudy.sources.length > 0 && (
+            <div class="mb-10">
+              <h2 class="text-xl sm:text-2xl font-display text-crst-primary mb-4">
+                Sources
+              </h2>
+              <ul class="space-y-2 text-sm">
+                {caseStudy.sources.map((src) => (
+                  <li><a href={src.url} class="text-crst-accent hover:underline" target="_blank" rel="noopener">{src.label}</a></li>
+                ))}
+              </ul>
             </div>
           )}
 

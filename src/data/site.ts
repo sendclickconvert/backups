@@ -237,6 +237,13 @@ export const CASE_STUDIES = [
     location: 'Ladson, SC',
     industry: 'Corporate',
   },
+  {
+    title: 'Cannabis Dispensary Direct Mail Marketing',
+    slug: 'cannabis-dispensary-direct-mail',
+    client: 'Stellar Cannabis Dispensary',
+    location: 'New York',
+    industry: 'Cannabis Retail',
+  },
 ] as const;
 
 export const COUNTIES = {

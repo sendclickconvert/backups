@@ -26,6 +26,11 @@ export interface CaseStudy {
   lessonsLearned?: string[];
   industryContext?: string;
   faqs?: { question: string; answer: string }[];
+  published?: string; // YYYY-MM-DD, first published
+  updated?: string; // YYYY-MM-DD, last reviewed
+  updateNote?: string; // what changed since the campaign ran
+  sources?: { label: string; url: string }[];
+  metaDescription?: string; // overrides the generated description
 }
 
 export const CASE_STUDIES_FULL: CaseStudy[] = [
@@ -514,6 +519,61 @@ export const CASE_STUDIES_FULL: CaseStudy[] = [
       { question: "How does EDDM recruitment compare to job board postings in cost?", answer: "EDDM recruitment is typically far more cost-effective than sponsored job board postings for local hiring. A 5,000-piece EDDM campaign costs approximately $1,500-$2,500 all-in and reaches every household within commuting distance. A single month of featured postings on major job boards can cost $500-$1,500 per position — and only reaches active job seekers. EDDM's cost-per-application is often lower than digital recruitment for local positions." },
       { question: "What information should a recruitment postcard include?", answer: "The most effective recruitment postcards include: the starting wage or wage range (the single most important piece of information), key benefits (health insurance, PTO, retirement), the company name and brief description, the work location with commute reference points, and a QR code or URL linking directly to the application page. Keep the messaging concise and benefit-focused — job seekers scan recruitment materials quickly." },
       { question: "Does Cornerstone work with HR departments on recruitment mailings?", answer: "Cornerstone works directly with HR teams, staffing agencies, and corporate recruitment departments to design and execute recruitment EDDM campaigns. We help with route selection based on the facility location, postcard design that communicates the employer value proposition effectively, and QR code integration linking to your applicant tracking system or careers page." }
+    ],
+  },
+  {
+    title: 'Cannabis Dispensary Direct Mail Marketing',
+    slug: 'cannabis-dispensary-direct-mail',
+    client: 'Stellar Cannabis Dispensary',
+    location: 'New York',
+    industry: 'Cannabis Retail',
+    services: ['Direct Mail', 'Graphic Design', 'Printing', 'Mailing'],
+    published: '2025-08-28',
+    updated: '2026-12-09',
+    metaDescription: 'How we planned direct mail for a New York cannabis dispensary: state rules, opt-out towns, routes and an oversized postcard, updated for the 2025 rules.',
+    leadAnswer: 'Stellar Cannabis Dispensary wanted more people through the door. We planned its direct mail campaign in three steps. First came the state rules and the list of towns that ban dispensary sales. Second, the nearby competition and how it shows up online. Third, an oversized postcard mailed to carrier routes in towns that allow sales.',
+    challenge: 'Cannabis is hard to advertise in New York. Few products are harder. Stellar Cannabis Dispensary wanted heavy foot traffic from direct mail. Every piece had to follow the advertising rules of the Office of Cannabis Management (OCM). The mailing also had to stay out of towns that ban dispensaries. One mistake could mean a violation. In a small town, it could also mean bad press.',
+    solution: 'We started with the rules. Design came last. We read the OCM advertising rules with the owner and pulled the state list of opted-out towns. Every one of those towns came off the map. Next we studied the dispensaries nearby and how they show up online. We made sure the client\'s own website and profiles were ready for visitors. Then we chose carrier routes that fit the customer the owner wanted. Last came an oversized postcard built to the state content rules.',
+    results: 'We never published response numbers for this campaign, and we won\'t invent them here. Here is the process instead. Every dispensary mailing ends with a 21-day check-in with the owner. That answer decides whether a second campaign runs, changes or stops.',
+    updateNote: 'New York revised its cannabis packaging, labeling, marketing and advertising rules on 3 December 2025. That was after this campaign, so some 2025 practices no longer match. Today every ad must show the licensee name and licence number. It must carry a health warning and NYS HOPEline information. It must also carry this line: "For use only by persons 21 years of age and older." Discounts and coupons are allowed, but not below market value. Ads can\'t promote giveaways or use the word free. Billboards, public transit and publicly owned property are off limits. Ads must also stay 500 feet from schools, playgrounds, parks, libraries and child care centers. Mailers are on the list of allowed channels for promotions. Read the current OCM guidance before you plan a campaign. This page is not legal advice.',
+    keyMetrics: [
+      { label: 'Suggested minimum', value: '10,000–15,000 pieces' },
+      { label: 'Format', value: '6" × 9" or 6" × 11" postcard' },
+      { label: 'Targeting', value: 'Saturation carrier routes' },
+      { label: 'Follow-up', value: '21-day check-in' },
+    ],
+    servicesUsed: ['Graphic Design', 'Printing', 'Mailing'],
+    relatedServices: ['direct-mail', 'eddm', 'graphic-design'],
+    background: 'New York licenses adult-use cannabis dispensaries. The Office of Cannabis Management (OCM) oversees how they open, operate and advertise. We have produced marketing for more than one dispensary. This is the plan we used in 2025 for Stellar Cannabis Dispensary. The goal was simple: more adult customers in the store. The hard part was reaching them inside state content rules and local bans.',
+    strategyDetails: [
+      'Rules first: the OCM marketing and advertising rules set what an ad can show, say and offer. They also set who it can reach. We read the current version with the owner before any design work starts. Nothing gets designed until both of us know the limits.',
+      'Local bans: cities, towns and villages could opt out of dispensary sales. They had to pass a local law before 31 December 2021. The OCM publishes the list and keeps it updated. We remove every opted-out town from the mailing area. No exceptions. A postcard in the wrong town invites complaints.',
+      'Competition: we map the dispensaries nearby and any with licences pending. We ask how strong their marketing is and how they might answer ours. The mailing area is not a circle. Customers don\'t travel in circles. Bridges, rivers, town lines and empty roads change where customers come from.',
+      'Online presence: a good postcard sends people online to look you up. So we check competitors\' websites, social media, chamber listings and any complaints on record. Then we make sure the client\'s own site and profiles are ready for that traffic.',
+      'Routes: in 2025 we used a saturation approach, reaching every household on carrier routes in towns that allow sales. We picked the routes by asking one question. Who is your ideal long-term, repeat customer? For a cold mailing we suggested at least 10,000 to 15,000 pieces.',
+      'The 21-day check-in: three weeks after the drop, we ask the owner how it went. If it didn\'t work, we stop or change the plan before more money goes out.'
+    ],
+    designApproach: 'We used an oversized postcard, 6" × 9" or 6" × 11", so it stands out in the mailbox. The store name, address, website and phone appear on both sides. The logo and colors match the store\'s brand. The owner signs off before anything prints. Every time. The content follows the state rules. No cartoons, mascots or anything aimed at people under 21. Anyone shown who could look under 21 must be at least 25. No images of cannabis use, smoking or vaping. No medical or wellness claims, and no selling on potency. No claim that a product is safe because the state regulates it.',
+    postalStrategy: 'The postcard promotes the store, never products. No cannabis goes in the mail. Routes stay inside towns that allow sales. The current rules add an audience test for some kinds of advertising, including print. At least 75.9% of the audience must be 21 or older, and the OCM updates that figure each year. Ask the OCM how the test applies to a household mailing before you choose saturation routes.',
+    lessonsLearned: [
+      'Start with the current rules every time. New York rewrote them in December 2025, a few months after this campaign.',
+      'Treat the opt-out list as part of route selection, not a last check before printing.',
+      'Get the website ready before the drop. The postcard sends people online, and a weak site wastes them.',
+      'Book the 21-day check-in before you mail. It turns one campaign into a clear decision.'
+    ],
+    industryContext: 'Dispensaries can\'t use many channels other stores take for granted. Billboards are banned. Public transit and public property are off limits. Online ads have to reach an adult audience. Mailers are still on the state list of allowed channels for promotions. That makes a compliant postcard to the right routes a useful tool. But only if it follows the rules in force on the day it mails. Check first.',
+    faqs: [
+      { question: 'Can a New York dispensary advertise with direct mail?', answer: 'Yes. The state rules list mailers among the allowed channels for promotions. The piece must follow the OCM content rules and carry the required warnings and licence details. Check the current audience rules before you pick who receives it.' },
+      { question: 'What can\'t a dispensary postcard show or say?', answer: 'No cartoons, mascots or anything aimed at people under 21. No one who could look under 21 unless they are at least 25. No cannabis use, smoking or vaping. No medical or wellness claims, no selling on potency, no giveaways and no use of the word free.' },
+      { question: 'Which towns should a dispensary leave off a mailing?', answer: 'Any city, town or village on the OCM opt-out list. Those places passed a local law against dispensary sales before the end of 2021. A town can reverse its opt-out, so always use the current list.' },
+      { question: 'How many postcards should a dispensary send?', answer: 'For a cold mailing we suggested at least 10,000 to 15,000 pieces in 2025. That size came from the response we expect from an unsolicited mailing. Choose routes that match your best customers first.' },
+      { question: 'What size postcard works best for a dispensary?', answer: 'We recommend an oversized postcard, 6" × 9" or 6" × 11". Put the store name, address, website and phone on both sides. Match the logo and colors to the store.' }
+    ],
+    sources: [
+      { label: 'NY Office of Cannabis Management: Part 129 Marketing & Advertising guidance', url: 'https://cannabis.ny.gov/part-129-guidance' },
+      { label: 'NY Office of Cannabis Management: Part 128 Packaging & Labeling guidance', url: 'https://cannabis.ny.gov/part-128-guidance' },
+      { label: 'NY Office of Cannabis Management: packaging, labeling, marketing and advertising rules', url: 'https://cannabis.ny.gov/plma' },
+      { label: 'NY Office of Cannabis Management: local opt-out and proximity rules', url: 'https://cannabis.ny.gov/localities' },
     ],
   },
 ];

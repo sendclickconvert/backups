@@ -65,6 +65,8 @@ const consolidationRedirects = {
   ...JSON.parse(fs.readFileSync(path.resolve('src/data/town-redirects.json'), 'utf8')),
   '/services/mailing-list-services': '/services/data-lists',
   '/services/direct-mail-lists': '/services/data-lists',
+  // Old WordPress Daily Digest post, restored as a case study (9 Dec 2026).
+  '/crst-daily/cannabis-marketing-case-study': '/case-studies/cannabis-dispensary-direct-mail',
 };
 app.use((req, res, next) => {
   const target = consolidationRedirects[req.path.replace(/\/$/, '')];
